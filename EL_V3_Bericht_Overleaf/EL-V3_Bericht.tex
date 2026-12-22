@@ -213,24 +213,9 @@ Messaufgabe 6.2 con la SMU Keithley 236 como fuente de tensión; la corriente es
 
 \begin{figure}[htbp]
   \centering
-  % x = ancho, y = alto de la imagen (772 x 591 pt): (0,0) abajo a la izquierda, (1,1) arriba a la derecha
-  \begin{tikzpicture}[x=0.68\linewidth, y=0.5206\linewidth, font=\sffamily\scriptsize]
-    \node[anchor=south west, inner sep=0] at (0,0)
-      {\includegraphics[width=0.68\linewidth]{Graph6.pdf}};
-    % puntos marcados, calculados con los ejes de Origin
-    \fill[blue] (0.2694,0.5220) circle (1.5pt);
-    \draw (0.2694,0.5220) -- (0.310,0.455)
-      node[anchor=north west, inner sep=1pt] {$U_Z \approx \SI{-7.4}{\volt}$};
-    \fill[blue] (0.7329,0.5277) circle (1.5pt);
-    \draw (0.7329,0.5277) -- (0.700,0.455)
-      node[anchor=north east, inner sep=1pt] {D2: \SI{0.75}{\volt}};
-    \fill[red] (0.7799,0.5277) circle (1.5pt);
-    \draw (0.7799,0.5277) -- (0.812,0.455)
-      node[anchor=north west, inner sep=1pt] {D2': \SI{1.58}{\volt}};
-  \end{tikzpicture}
+  \includegraphics[width=0.68\linewidth]{Graph6.pdf}
   \caption{Curvas I-U de D2 (diodo Z, $I_{\mathrm{d2,z}}$, paso \SI{50}{\milli\volt}) y de D2'
-    (LED, $I_{\mathrm{d2,led}}$, paso \SI{20}{\milli\volt}). Marcados: tensión de ruptura $U_Z$ y
-    tensión en directa con $I = \SI{1}{\milli\ampere}$. Los tramos horizontales en
+    (LED, $I_{\mathrm{d2,led}}$, paso \SI{20}{\milli\volt}). Los tramos horizontales en
     $\pm\SI{100}{\milli\ampere}$ son el límite de corriente de la SMU, no valores de los diodos.}
   \label{fig:d2}
 \end{figure}
@@ -304,42 +289,18 @@ $A = \pend{??}\,\si{\centi\metre\squared}$.
 
 \begin{figure}[htbp]
   \centering
-  % x = ancho, y = alto de la imagen (772 x 591 pt): (0,0) abajo a la izquierda, (1,1) arriba a la derecha
-  \begin{tikzpicture}[x=0.68\linewidth, y=0.5206\linewidth, font=\sffamily\scriptsize]
-    \node[anchor=south west, inner sep=0] at (0,0)
-      {\includegraphics[width=0.68\linewidth]{Graph7.pdf}};
-    % puntos marcados, calculados con los ejes de Origin
-    \fill (0.5199,0.2285) circle (1.5pt);
-    \draw (0.5199,0.2285) -- (0.490,0.300)
-      node[anchor=south east, inner sep=1pt] {$I_{\mathrm{SC}}$};
-    \fill (0.6290,0.2472) circle (1.5pt);
-    \draw (0.6290,0.2472) -- (0.600,0.330)
-      node[anchor=south east, inner sep=1pt] {MPP};
-    \fill (0.6819,0.3957) circle (1.5pt);
-    \draw (0.6819,0.3957) -- (0.720,0.330)
-      node[anchor=north west, inner sep=1pt] {$U_{\mathrm{OC}}$};
-  \end{tikzpicture}
+  \includegraphics[width=0.68\linewidth]{Graph7.pdf}
   \caption{Curvas I-U del módulo solar en oscuridad ($I_{\mathrm{p,dunkel}}$) y con lámpara
-    ($I_{\mathrm{p,Lampe}}$), paso \SI{10}{\milli\volt}. Marcados: corriente de cortocircuito
-    $I_{\mathrm{SC}}$, punto de máxima potencia (MPP) y tensión de circuito abierto $U_{\mathrm{OC}}$.}
+    ($I_{\mathrm{p,Lampe}}$), paso \SI{10}{\milli\volt}.}
   \label{fig:solar}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  % x = ancho, y = alto de la imagen (772 x 591 pt): (0,0) abajo a la izquierda, (1,1) arriba a la derecha
-  \begin{tikzpicture}[x=0.68\linewidth, y=0.5206\linewidth, font=\sffamily\scriptsize]
-    \node[anchor=south west, inner sep=0] at (0,0)
-      {\includegraphics[width=0.68\linewidth]{Graph8.pdf}};
-    % eje x corregido: en Origin ponía I [A], pero es la tensión U
-    \fill[white] (0.490,0.045) rectangle (0.552,0.100);
-    \node at (0.520,0.072) {U [V]};
-    % etiqueta del MPP corregida (máximo de los datos en 0,40 V; en Origin ponía 0,39 A)
-    \fill[white] (0.205,0.668) rectangle (0.575,0.730);
-    \node[anchor=west] at (0.215,0.698) {$P_M = (\SI{-10.35}{\milli\watt};\ \SI{0.40}{\volt})$};
-  \end{tikzpicture}
-  \caption{Potencia $P = U\,I$ del módulo con lámpara (calculada con $I_{\mathrm{p,Lampe}}$).
-    $P < 0$ significa que el módulo entrega potencia. Marcado: máximo en $U_M = \SI{0.40}{\volt}$.}
+  \includegraphics[width=0.68\linewidth]{Graph8.pdf}
+  \caption{Potencia $P = U\,I$ del módulo con lámpara (calculada con $I_{\mathrm{p,Lampe}}$);
+    punto azul: máximo. El eje horizontal es la tensión $U$ en V: en la gráfica pone por error
+    I [A], y también A en la etiqueta de $P_M$. $P < 0$ significa que el módulo entrega potencia.}
   \label{fig:potencia}
 \end{figure}
 
@@ -372,6 +333,7 @@ máxima potencia entregada, está en
   U_M = \SI{0.40}{\volt}, \qquad I_M = \SI{25.9}{\milli\ampere}, \qquad
   P_M = U_M\,I_M = \SI{10.3}{\milli\watt}.
 \end{equation}
+La etiqueta de Origin muestra el punto vecino (\SI{0.39}{\volt}), que da casi la misma potencia.
 
 \paragraph{4. Potencia de la lámpara y potencia sobre el módulo.}
 La fuente de la lámpara entrega
