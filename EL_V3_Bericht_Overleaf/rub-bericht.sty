@@ -1,0 +1,328 @@
+% =====================================================================
+%  rub-bericht.sty  --  Vorlage für Praktikumsberichte
+%  Bachelor-Vertiefungspraktikum Elektronik, Ruhr-Universität Bochum
+%  Verwendung:  \documentclass[11pt,a4paper]{scrartcl}
+%               \usepackage{rub-bericht}
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{rub-bericht}[2026/11/22 Vorlage Praktikumsberichte RUB]
+
+% ---------------------------------------------------------------------
+%  Grundpakete
+% ---------------------------------------------------------------------
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{lmodern}
+\RequirePackage[ngerman]{babel}
+\RequirePackage[autostyle]{csquotes}
+\RequirePackage{microtype}
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs,tabularx,multirow,array}
+\RequirePackage{siunitx}
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+\RequirePackage{float}
+\RequirePackage{tikz}
+\usetikzlibrary{calc,positioning,decorations.pathreplacing,arrows.meta}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{enumitem}
+\RequirePackage{scrlayer-scrpage}
+\RequirePackage{lastpage}
+\RequirePackage{pdfpages}
+\RequirePackage{xurl}
+\RequirePackage{hyperref}
+\RequirePackage[ngerman,nameinlink,noabbrev]{cleveref}
+
+% ---------------------------------------------------------------------
+%  Farben (RUB-Hausfarben)
+% ---------------------------------------------------------------------
+\definecolor{rubblau}{RGB}{0,53,96}
+\definecolor{rubgruen}{RGB}{141,174,16}
+\definecolor{rubgrau}{RGB}{95,105,115}
+\definecolor{rubhell}{RGB}{232,238,244}
+\definecolor{rubgruenhell}{RGB}{243,247,228}
+\colorlet{kurveA}{rubblau}
+\colorlet{kurveB}{rubgruen!80!black}
+\definecolor{kurveC}{RGB}{200,90,20}
+\definecolor{kurveD}{RGB}{120,120,120}
+
+\hypersetup{
+  colorlinks=true, linkcolor=rubblau, citecolor=rubblau,
+  urlcolor=rubblau, pdfborder={0 0 0}
+}
+
+% ---------------------------------------------------------------------
+%  Einheiten (deutsche Notation)
+% ---------------------------------------------------------------------
+\sisetup{
+  locale=DE, per-mode=symbol, separate-uncertainty=true,
+  range-phrase={\,\dots\,}, range-units=single, list-units=single,
+  list-final-separator={~\text{und}~}, list-pair-separator={~\text{und}~}
+}
+
+% ---------------------------------------------------------------------
+%  Satzspiegel, Schrift der Überschriften
+% ---------------------------------------------------------------------
+\KOMAoptions{parskip=half-, headsepline=0.4pt, footsepline=0.4pt}
+\setkomafont{disposition}{\sffamily\bfseries\color{rubblau}}
+\setkomafont{section}{\Large\sffamily\bfseries\color{rubblau}}
+\setkomafont{subsection}{\large\sffamily\bfseries\color{rubblau}}
+\setkomafont{subsubsection}{\normalsize\sffamily\bfseries\color{rubblau}}
+\setkomafont{paragraph}{\sffamily\bfseries\color{rubblau}}
+\renewcommand*{\sectionformat}{\textcolor{rubgruen}{\thesection}\enskip}
+\renewcommand*{\subsectionformat}{\textcolor{rubgruen}{\thesubsection}\enskip}
+\setkomafont{descriptionlabel}{\sffamily\bfseries\color{rubblau}}
+
+% ---------------------------------------------------------------------
+%  Kopf- und Fußzeile
+% ---------------------------------------------------------------------
+\setkomafont{pageheadfoot}{\sffamily\footnotesize\color{rubgrau}}
+\setkomafont{pagenumber}{\sffamily\footnotesize\color{rubblau}}
+\addtokomafont{headsepline}{\color{rubblau}}
+\addtokomafont{footsepline}{\color{rubgruen}}
+\clearpairofpagestyles
+\ihead{\@rubversuch\ \textperiodcentered\ \@rubtitel}
+\ohead{Gruppe \@rubgruppe}
+\ifoot{Ruhr-Universität Bochum \textperiodcentered\ Fakultät für Elektrotechnik und Informationstechnik}
+\ofoot{\usekomafont{pagenumber}Seite \thepage\ von \pageref*{LastPage}}
+\pagestyle{scrheadings}
+
+% ---------------------------------------------------------------------
+%  Beschriftungen von Bildern und Tabellen
+%  (Bildunterschriften unten, Tabellenüberschriften oben)
+% ---------------------------------------------------------------------
+\captionsetup{font=small, labelfont={bf,sf,color=rubblau}, labelsep=colon,
+  justification=justified, singlelinecheck=true, skip=6pt}
+\captionsetup[table]{position=top}
+\captionsetup[sub]{font=small, labelfont={bf,sf}, justification=centering}
+\addto\captionsngerman{\renewcommand{\figurename}{Abbildung}%
+                       \renewcommand{\tablename}{Tabelle}}
+\renewcommand{\arraystretch}{1.15}
+% Gleitobjektseiten oben beginnen (keine großen Lücken)
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{14pt plus 2fil}
+\setlength{\@fpbot}{0pt plus 1fil}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.75}
+
+% ---------------------------------------------------------------------
+%  cleveref: deutsche Bezeichnungen
+% ---------------------------------------------------------------------
+\crefname{figure}{Abbildung}{Abbildungen}
+\Crefname{figure}{Abbildung}{Abbildungen}
+\crefname{table}{Tabelle}{Tabellen}
+\Crefname{table}{Tabelle}{Tabellen}
+\crefname{equation}{Gleichung}{Gleichungen}
+\Crefname{equation}{Gleichung}{Gleichungen}
+\crefname{section}{Abschnitt}{Abschnitte}
+\Crefname{section}{Abschnitt}{Abschnitte}
+\crefname{subsection}{Abschnitt}{Abschnitte}
+\Crefname{subsection}{Abschnitt}{Abschnitte}
+\creflabelformat{equation}{#2(#1)#3}
+
+% ---------------------------------------------------------------------
+%  pgfplots: einheitlicher Diagrammstil
+%  (Messpunkte nur als Marker, Linien nur für Ausgleichs-/Modellkurven)
+% ---------------------------------------------------------------------
+\pgfplotsset{
+  rubplot/.style={
+    width=\linewidth, height=0.55\linewidth,
+    grid=major, grid style={rubhell!60!gray, line width=0.3pt},
+    axis line style={rubgrau}, tick style={rubgrau},
+    label style={font=\small}, tick label style={font=\footnotesize},
+    legend style={font=\footnotesize, draw=rubgrau!40, fill=white, fill opacity=0.9,
+                  text opacity=1, rounded corners=1pt},
+    legend cell align=left,
+    /pgf/number format/use comma, /pgf/number format/1000 sep={},
+  },
+  messung/.style={only marks, mark=*, mark size=1.9pt, kurveA},
+  messungB/.style={only marks, mark=square*, mark size=1.8pt, kurveB},
+  messungC/.style={only marks, mark=triangle*, mark size=2.3pt, kurveC},
+  messungO/.style={only marks, mark=o, mark size=2.2pt, kurveA, thick},
+  ausgleich/.style={no marks, kurveA, line width=1pt},
+  modell/.style={no marks, kurveC, line width=1pt, smooth},
+  modellN/.style={no marks, kurveD, line width=0.9pt, dashed, smooth},
+}
+
+% ---------------------------------------------------------------------
+%  Metadaten
+% ---------------------------------------------------------------------
+\newcommand*{\@rubversuch}{EL-Vx}
+\newcommand*{\@rubtitel}{Versuchstitel}
+\newcommand*{\@rubuntertitel}{}
+\newcommand*{\@rubpraktikum}{Bachelor-Vertiefungspraktikum Elektronik}
+\newcommand*{\@rubfakultaet}{Fakultät für Elektrotechnik und Informationstechnik}
+\newcommand*{\@rublehrstuhl}{}
+\newcommand*{\@rubbetreuer}{\textcolor{rubgrau}{(Name des Betreuers)}}
+\newcommand*{\@rubdatum}{}
+\newcommand*{\@rubabgabe}{\today}
+\newcommand*{\@rubgruppe}{}
+\newcommand*{\@rubautoren}{}
+\newcommand*{\@rubunterschriften}{}
+
+\newcommand*{\versuch}[2]{\renewcommand*{\@rubversuch}{#1}\renewcommand*{\@rubtitel}{#2}}
+\newcommand*{\untertitel}[1]{\renewcommand*{\@rubuntertitel}{#1}}
+\newcommand*{\praktikum}[1]{\renewcommand*{\@rubpraktikum}{#1}}
+\newcommand*{\lehrstuhl}[1]{\renewcommand*{\@rublehrstuhl}{#1}}
+\newcommand*{\betreuer}[1]{\renewcommand*{\@rubbetreuer}{#1}}
+\newcommand*{\versuchsdatum}[1]{\renewcommand*{\@rubdatum}{#1}}
+\newcommand*{\abgabedatum}[1]{\renewcommand*{\@rubabgabe}{#1}}
+\newcommand*{\gruppe}[1]{\renewcommand*{\@rubgruppe}{#1}}
+% \autor[Unterschrift-Datei]{Name}{E-Mail}{Matrikelnummer}
+%   Die Unterschrift (optional) wird ueber der Linie im Unterschriftenfeld eingebunden.
+\newcommand*{\autor}[4][]{%
+  \g@addto@macro\@rubautoren{#2 & \href{mailto:#3}{\nolinkurl{#3}} & #4\\}%
+  \g@addto@macro\@rubunterschriften{%
+    \begin{minipage}[t]{0.46\linewidth}%
+      \parbox[b][1.6cm][b]{\linewidth}{\centering
+        \if\relax\detokenize{#1}\relax\else
+          \includegraphics[width=0.8\linewidth,height=1.4cm,keepaspectratio]{#1}%
+        \fi}\\[-2pt]
+      \textcolor{rubgrau}{\rule{\linewidth}{0.4pt}}\\[-1pt]
+      {\small\sffamily #2}\end{minipage}\hfill}%
+}
+
+% ---------------------------------------------------------------------
+%  Logo und Titelbild (werden nur eingebunden, wenn die Dateien existieren)
+%    logos/rub-logo.pdf  (oder .png)   offizielles RUB-Logo
+%    logos/titelbild.jpg (oder .png)   Foto für das Deckblatt
+% ---------------------------------------------------------------------
+\newcommand*{\rub@logo}{%
+  \IfFileExists{logos/rub-logo.pdf}{\includegraphics[height=1.55cm]{logos/rub-logo.pdf}}{%
+  \IfFileExists{logos/rub-logo.png}{\includegraphics[height=1.55cm]{logos/rub-logo.png}}{%
+  \IfFileExists{logos/rub-logo.jpg}{\includegraphics[height=1.55cm]{logos/rub-logo.jpg}}{%
+    \begin{tikzpicture}
+      \node[draw=rubgrau!60, dashed, rounded corners=2pt, minimum width=4.2cm,
+            minimum height=1.55cm, align=center, font=\scriptsize\sffamily, text=rubgrau]
+            {RUB-Logo\\ \texttt{logos/rub-logo.pdf}};
+    \end{tikzpicture}}}}}
+
+% Titelbild: Foto (falls vorhanden), sonst grafisches Motiv (PWM und Laststrom)
+\newcommand*{\rub@titelbildfoto}[1]{%
+  \begin{tikzpicture}
+    \begin{scope}
+      \clip[rounded corners=6pt] (0,0) rectangle (\linewidth,4.2cm);
+      \node[anchor=center, inner sep=0] at (0.5\linewidth,2.1cm)
+        {\includegraphics[width=\linewidth,height=4.2cm,keepaspectratio=false]{#1}};
+      \fill[rubblau, opacity=0.55] (0,0) rectangle (\linewidth,1.1cm);
+      \node[anchor=west, text=white, font=\sffamily\small] at (0.4cm,0.55cm) {\@rubpraktikum};
+    \end{scope}
+  \end{tikzpicture}}
+\newcommand*{\rub@titelbildmotiv}{%
+  \begin{tikzpicture}[x=\linewidth/16, y=1cm]
+    \begin{scope}
+      \clip[rounded corners=6pt] (0,0) rectangle (16,4.2);
+      \shade[left color=rubblau, right color=rubblau!70!rubgruen!60!black] (0,0) rectangle (16,4.2);
+      % Raster
+      \foreach \x in {1,...,15} \draw[white, opacity=0.07] (\x,0) -- (\x,4.2);
+      \foreach \y in {0.6,1.2,...,3.6} \draw[white, opacity=0.07] (0,\y) -- (16,\y);
+      % PWM-Spannung
+      \draw[white, opacity=0.45, line width=0.9pt]
+        (0,1.0) \foreach \k in {0,...,7} { -- ({2*\k},1.0) -- ({2*\k},2.0) -- ({2*\k+1.4},2.0) -- ({2*\k+1.4},1.0) } -- (16,1.0);
+      % Laststrom (Dreieck) mit Mittelwert
+      \draw[rubgruen, line width=1.6pt]
+        (0,2.55) \foreach \k in {0,...,7} { -- ({2*\k+1.4},3.55) -- ({2*\k+2},2.55) };
+      \draw[white, opacity=0.6, dashed, line width=0.6pt] (0,3.15) -- (16,3.15);
+      \fill[rubblau, opacity=0.55] (0,0) rectangle (16,0.75);
+      \node[anchor=west, text=white, font=\sffamily\small] at (0.25,0.38) {\@rubpraktikum};
+      \node[anchor=east, text=white, opacity=0.85, font=\sffamily\scriptsize] at (15.75,0.38)
+        {$u_2(t)$ \ und \ $i_2(t)$};
+    \end{scope}
+  \end{tikzpicture}}
+\newcommand*{\rub@titelbild}{%
+  \IfFileExists{logos/titelbild.jpg}{\rub@titelbildfoto{logos/titelbild.jpg}}{%
+  \IfFileExists{logos/titelbild.png}{\rub@titelbildfoto{logos/titelbild.png}}{%
+  \rub@titelbildmotiv}}}
+
+% ---------------------------------------------------------------------
+%  Deckblatt
+% ---------------------------------------------------------------------
+\newcommand{\rubtitelseite}{%
+  \begin{titlepage}
+  \thispagestyle{empty}
+  \noindent
+  \begin{minipage}[c]{0.45\linewidth}\rub@logo\end{minipage}%
+  \hfill
+  \begin{minipage}[c]{0.53\linewidth}\raggedleft\sffamily
+    {\small\color{rubblau}\textbf{\@rubfakultaet}}\\[1pt]
+    \ifx\@rublehrstuhl\@empty\else{\footnotesize\color{rubgrau}\@rublehrstuhl}\\[1pt]\fi
+    {\footnotesize\color{rubgrau}\@rubpraktikum}
+  \end{minipage}\par
+  \vspace{3mm}
+  {\color{rubgruen}\rule{\linewidth}{1.2pt}}\par
+  \vspace{6mm}
+  \noindent\rub@titelbild\par
+  \vspace{8mm}
+  {\sffamily\large\color{rubgruen}\textbf{VERSUCHSBERICHT}}\par
+  \vspace{2mm}
+  {\sffamily\fontsize{28}{32}\selectfont\bfseries\color{rubblau}\@rubversuch\ \textperiodcentered\ \@rubtitel\par}
+  \ifx\@rubuntertitel\@empty\else
+    \vspace{2mm}{\sffamily\large\color{rubgrau}\@rubuntertitel\par}\fi
+  \vspace{7mm}
+  \noindent
+  \begin{tabular}{@{}>{\sffamily\small\color{rubgrau}}l>{\sffamily\small}l@{}}
+    Praktikum     & \@rubpraktikum\\
+    Betreuer      & \@rubbetreuer\\
+    Versuchsdatum & \@rubdatum\\
+    Abgabe        & \@rubabgabe\\
+  \end{tabular}\par
+  \vspace{6mm}
+  {\sffamily\bfseries\color{rubblau}Gruppe \@rubgruppe}\par
+  \vspace{1mm}
+  {\color{rubblau}\rule{\linewidth}{0.4pt}}\par
+  \noindent
+  {\sffamily\footnotesize
+  \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \textcolor{rubgrau}{Name} & \textcolor{rubgrau}{E-Mail} & \textcolor{rubgrau}{Matrikelnr.}\\[1pt]
+    \@rubautoren
+  \end{tabularx}}\par
+  \vfill
+  {\color{rubgruen}\rule{\linewidth}{0.8pt}}\par
+  {\sffamily\scriptsize\color{rubgrau}Ruhr-Universität Bochum \textperiodcentered\ Universitätsstraße 150 \textperiodcentered\ 44801 Bochum}
+  \end{titlepage}
+  \setcounter{page}{1}%
+}
+
+% ---------------------------------------------------------------------
+%  Textbausteine
+% ---------------------------------------------------------------------
+% Kurzfassung
+\newtcolorbox{kurzfassung}{enhanced, breakable, colback=rubhell, colframe=rubhell,
+  borderline west={3pt}{0pt}{rubblau}, arc=0pt, left=10pt, right=8pt, top=6pt, bottom=6pt,
+  fontupper=\small, before upper={{\sffamily\bfseries\color{rubblau}Kurzfassung}\par\smallskip}}
+% Durchführung (zu Beginn jeder Versuchsaufgabe)
+\newtcolorbox{durchfuehrung}{enhanced, breakable, colback=rubhell!55, colframe=rubhell!55,
+  borderline west={2pt}{0pt}{rubgrau}, arc=0pt, left=8pt, right=6pt, top=4pt, bottom=4pt,
+  fontupper=\small, before upper={{\sffamily\bfseries\color{rubgrau}Durchführung.}\ }}
+% Ergebnis (Kernaussage einer Versuchsaufgabe)
+\newtcolorbox{ergebnis}{enhanced, breakable, colback=rubgruenhell, colframe=rubgruenhell,
+  borderline west={3pt}{0pt}{rubgruen}, arc=0pt, left=8pt, right=6pt, top=4pt, bottom=4pt,
+  fontupper=\small, before upper={{\sffamily\bfseries\color{rubgruen!70!black}Ergebnis.}\ }}
+
+% Jede Versuchsaufgabe beginnt auf einer neuen Seite
+\newcommand{\versuchsaufgabe}[1]{\clearpage\section{#1}}
+
+% Anhang aus PDF (wird übersprungen, wenn die Datei fehlt)
+\newcommand{\pdfanhang}[2][]{%
+  \IfFileExists{#2}{\includepdf[pages=-,pagecommand={\thispagestyle{scrheadings}},
+    scale=0.745,offset=0 11mm,#1]{#2}}{\textcolor{rubgrau}{(Datei \texttt{#2} nicht gefunden)}}}
+
+% Unterschriften aller Gruppenmitglieder
+\newcommand{\unterschriften}{%
+  \par\noindent{\small Die Ausarbeitung wurde gemeinsam erstellt; alle Unterzeichnenden
+  verantworten sie gleichermaßen.}\par\noindent\@rubunterschriften\par}
+
+% Mathematische Kurzbefehle
+\newcommand*{\mw}[1]{\overline{#1}}           % Mittelwert
+\newcommand*{\ein}{\mathrm{ein}}
+\newcommand*{\aus}{\mathrm{aus}}
+\newcommand*{\eff}{\mathrm{eff}}
+
+\endinput

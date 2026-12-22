@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper]{scrartcl}
+\usepackage{rub-bericht}
+
+% ---- Angaben anpassen ----------------------------------------------
+\versuch{EL-V3}{Halbleiterdioden}
+\untertitel{pn-Diode und Solarzelle}
+\betreuer{Name des Betreuers}
+\versuchsdatum{TT.\,MM.\,JJJJ}
+\abgabedatum{TT.\,MM.\,JJJJ}
+\gruppe{6}
+\autor{Andrés Felipe Clavijo Durán}{andres.clavijoduran@edu.ruhr-uni-bochum.de}{108026229792}
+\autor{Johan Stiven Tovar Lopez}{johan.tovarlopez@edu.ruhr-uni-bochum.de}{108026227644}
+
+\begin{document}
+\rubtitelseite
+
+\begin{kurzfassung}
+Kurze Zusammenfassung der wichtigsten Ergebnisse (5 bis 8 Sätze, mit Zahlen).
+\end{kurzfassung}
+
+{\hypersetup{linkcolor=black}\small\tableofcontents}
+
+\section{Einleitung und Zielsetzung}
+\section{Versuchsaufbau und Messtechnik}
+
+% Allgemein für alle Auswertungsaufgaben (Versuchsunterlagen, Abschnitt 7):
+%  - markante Punkte in den Kennlinien deutlich kennzeichnen
+%  - verwendete Messpunkte markieren
+%  - Schrittweite angeben
+%  - Unstetigkeiten erläutern
+
+% =====================================================================
+\versuchsaufgabe{Auswertungsaufgabe 7.1: Kennlinien der Diode D1}\label{sec:71}
+\begin{durchfuehrung}
+Messaufgabe 6.1 mit der SMU Keithley 236 als Spannungsquelle; der Strom ist auf den
+Höchstwert der SMU von \SI{100}{\milli\ampere} begrenzt \cite{anleitung}.
+\begin{itemize}
+  \item 6.1.1: D1 ohne Serienwiderstand, $U = \SIrange{-1}{1}{\volt}$, Schrittweite \SI{10}{\milli\volt}
+  \item 6.1.2: D1 ohne Serienwiderstand, $U = \SIrange{-0.1}{0.1}{\volt}$, Schrittweite \SI{1}{\milli\volt}
+  \item 6.1.3: D1 mit Serienwiderstand $R_1$, $U = \SIrange{-1}{1}{\volt}$, Schrittweite \SI{10}{\milli\volt}
+\end{itemize}
+\end{durchfuehrung}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\linewidth]{Graph1.pdf}
+  \caption{I-U-Kennlinie der Diode D1 ohne Serienwiderstand (Messaufgabe 6.1.1,
+    Schrittweite \SI{10}{\milli\volt}).}
+  \label{fig:d1}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\linewidth]{Graph2.pdf}
+  \caption{I-U-Kennlinie der Diode D1 ohne Serienwiderstand um den Nullpunkt
+    (Messaufgabe 6.1.2, Schrittweite \SI{1}{\milli\volt}).}
+  \label{fig:d1-null}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \node[anchor=south west, inner sep=0] (g4) at (0,0)
+      {\includegraphics[width=0.68\linewidth]{Graph4.pdf}};
+    \begin{scope}[x={(g4.south east)}, y={(g4.north west)}]
+      \fill[white] (0.035,0.495) rectangle (0.078,0.556);
+      \node[rotate=90, font=\sffamily\scriptsize] at (0.058,0.526) {I [A]};
+      \fill[white] (0.497,0.052) rectangle (0.542,0.100);
+      \node[font=\sffamily\scriptsize] at (0.519,0.077) {U [V]};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{I-U-Kennlinien der Diode D1 mit Serienwiderstand $R_1$ ($I_{\mathrm{R1}}$, Messaufgabe 6.1.3)
+    und ohne Serienwiderstand ($I_{\mathrm{ohne}}$, Messaufgabe 6.1.1), Schrittweite jeweils
+    \SI{10}{\milli\volt}. Markiert: Messpunkte bei $I = \SI{2}{\milli\ampere}$ für
+    \cref{sec:73}.}
+  \label{fig:d1-r1}
+\end{figure}
+
+\paragraph{Diskussion.}
+Im Sperrbereich ist der Strom nahezu null (\cref{fig:d1}). Er ist jedoch nicht konstant, sondern
+steigt betragsmäßig von \SI{-2.0}{\nano\ampere} bei \SI{-0.1}{\volt} auf \SI{-3.0}{\nano\ampere}
+bei \SI{-1}{\volt}; das entspricht dem Bereich~(e) in Abb.~2.5 der Versuchsunterlagen
+(Generations- und Rekombinationsströme) \cite{anleitung}. Im Durchlassbereich steigt der Strom
+ab etwa \SI{0.6}{\volt} stark an: \SI{0.82}{\milli\ampere} bei \SI{0.61}{\volt},
+\SI{97}{\milli\ampere} bei \SI{0.98}{\volt}. Bei \SI{0.99}{\volt} und \SI{1}{\volt} erreicht der
+Strom die Begrenzung der SMU von \SI{100}{\milli\ampere}; diese beiden Punkte sind keine
+Diodenwerte und werden nicht ausgewertet.
+
+Um den Nullpunkt (\cref{fig:d1-null}) verläuft die Kennlinie durch den Ursprung und ist deutlich
+unsymmetrisch: \SI{-2.0}{\nano\ampere} bei \SI{-0.1}{\volt}, aber \SI{21.7}{\nano\ampere} bei
+\SI{0.1}{\volt}. Der exponentielle Verlauf ist also schon bei kleinen Spannungen sichtbar, wie in
+Abb.~2.4b der Versuchsunterlagen \cite{anleitung}. Die kleinen Stufen oberhalb von
+\SI{0.08}{\volt} entstehen durch Messrauschen in der Größenordnung von \SI{0.1}{\nano\ampere}.
+
+Mit Serienwiderstand (\cref{fig:d1-r1}) stimmen beide Kennlinien bei kleinen Strömen überein. Bei
+größeren Strömen ist die Kennlinie mit $R_1$ nach rechts verschoben und flacher; bei \SI{1}{\volt}
+fließen nur \SI{3.26}{\milli\ampere}.
+
+Sperrstrom nahe null, Anstieg ab etwa \SIrange{0.6}{0.7}{\volt} und die Verschiebung durch den
+Serienwiderstand stimmen mit den Erwartungen aus der Vorbereitung überein
+(Vorbereitungsaufgaben 5.2.2 und 5.2.4). Abweichend von der idealen Kennlinie ist der Sperrstrom
+nicht konstant.
+
+\begin{ergebnis}
+D1 sperrt bis \SI{-1}{\volt} mit höchstens \SI{3.0}{\nano\ampere} und leitet ab etwa
+\SI{0.6}{\volt}. Der Serienwiderstand verschiebt die Kennlinie bei großen Strömen nach rechts;
+bei \SI{1}{\volt} sinkt der Strom von über \SI{100}{\milli\ampere} auf \SI{3.26}{\milli\ampere}.
+\end{ergebnis}
+
+% =====================================================================
+\versuchsaufgabe{Auswertungsaufgabe 7.2: Sperrsättigungsstrom und Idealitätsfaktor}\label{sec:72}
+\begin{durchfuehrung}
+Messdaten aus Messaufgabe 6.1.1 (D1 ohne Serienwiderstand). Für $U \gg U_T$ gilt
+(Vorbereitungsaufgabe 5.2.3)
+\begin{equation}
+  \ln I = \ln I_S + \frac{1}{n\,U_T}\,U .
+  \label{eq:lnI}
+\end{equation}
+In halblogarithmischer Auftragung wird im geraden Bereich von etwa \SIrange{0.25}{0.55}{\volt}
+eine Ausgleichsgerade $\ln(I/\mathrm{A}) = b + m\,U$ angepasst.
+\end{durchfuehrung}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\linewidth]{Graph3.pdf}
+  \caption{Halblogarithmische Darstellung der Kennlinie von D1 ohne Serienwiderstand mit
+    Ausgleichsgerade; gelb markiert: verwendete Messpunkte.}
+  \label{fig:lnI}
+\end{figure}
+
+Aus Achsenabschnitt $b = \num{-19.727}$ und Steigung $m = \SI{20.677}{\per\volt}$
+(\cref{fig:lnI}) folgen mit $U_T = \SI{25.9}{\milli\volt}$ (\SI{300}{\kelvin},
+Vorbereitungsaufgabe 5.2.1)
+\begin{align}
+  I_S &= \mathrm{e}^{b}\,\mathrm{A} = \mathrm{e}^{-19{,}727}\,\mathrm{A} = \SI{2.71}{\nano\ampere}, \\
+  n   &= \frac{1}{m\,U_T} = \frac{1}{\SI{20.677}{\per\volt}\cdot\SI{25.9}{\milli\volt}} = \num{1.87}.
+\end{align}
+
+\paragraph{Diskussion.}
+Erwartet werden für eine Si-Diode $n \approx 1$ bis $1{,}5$ und $I_S$ im Bereich pA bis nA
+(Vorbereitungsaufgabe 5.2.3). $I_S$ liegt im erwarteten Bereich. $n = \num{1.87}$ ist größer als
+erwartet: Im ausgewerteten Bereich überwiegt der Rekombinationsstrom in der Raumladungszone, für
+den $n \approx 2$ gilt (Bereich~(a) in Abb.~2.5 der Versuchsunterlagen) \cite{anleitung}. Ein
+Bereich mit $n \approx 1$ ist in \cref{fig:lnI} nicht zu erkennen; oberhalb des gelb markierten
+Bereichs flacht die Kurve durch Hochinjektion und Serienwiderstand ab (Bereiche~(c) und~(d)).
+
+\begin{ergebnis}
+$I_S = \SI{2.7}{\nano\ampere}$ und $n = \num{1.87}$. $I_S$ entspricht der Erwartung, $n$ liegt
+wegen des überwiegenden Rekombinationsstroms nahe 2.
+\end{ergebnis}
+
+% =====================================================================
+\versuchsaufgabe{Auswertungsaufgabe 7.3: Serienwiderstand}\label{sec:73}
+\begin{durchfuehrung}
+Messdaten aus den Messaufgaben 6.1.1 (ohne Serienwiderstand, Strom $I_0$) und 6.1.3 (mit
+Serienwiderstand $R_1$, Strom $I_R$). Auswertung mit den beiden Verfahren aus
+Vorbereitungsaufgabe 5.2.4.
+\end{durchfuehrung}
+
+\paragraph{Verfahren 1: Spannungsdifferenz bei gleichem Strom.}
+Bei gleichem Strom liegt an der Diode dieselbe Spannung; die Kennlinie mit Widerstand ist um den
+Spannungsabfall am Widerstand verschoben:
+\begin{equation}
+  \Delta U(I) = U_{\mathrm{mit}}(I) - U_{\mathrm{ohne}}(I) = I\,R_S
+  \quad\Rightarrow\quad R_S = \frac{\Delta U}{I}.
+  \label{eq:rs1}
+\end{equation}
+Mit den markierten Punkten bei $I = \SI{2}{\milli\ampere}$ (\cref{fig:d1-r1}) ergibt sich
+$R_S = (\SI{0.85208}{\volt} - \SI{0.65487}{\volt})/\SI{2}{\milli\ampere} = \SI{98.6}{\ohm}$.
+Für weitere Ströme von \SIrange{0.2}{3.2}{\milli\ampere}, mit linearer Interpolation zwischen den
+Messpunkten, ergeben sich \SIrange{95}{99}{\ohm}, im Mittel \SI{98}{\ohm}.
+
+\paragraph{Verfahren 2: Stromverhältnis bei gleicher Spannung.}
+Mit $I_0 = I_S\,\mathrm{e}^{U/(nU_T)}$ und $I_R = I_S\,\mathrm{e}^{(U - I_R R_S)/(nU_T)}$ folgt
+\begin{equation}
+  \ln\frac{I_0}{I_R} = \frac{I_R\,R_S}{n\,U_T}
+  \quad\Rightarrow\quad R_S = \frac{n\,U_T}{I_R}\,\ln\frac{I_0}{I_R},
+  \label{eq:rs2}
+\end{equation}
+mit $n\,U_T = 1/m = \SI{48.4}{\milli\volt}$ aus \cref{sec:72}. Beispiel bei
+$U = \SI{0.60}{\volt}$: $I_0 = \SI{0.661}{\milli\ampere}$, $I_R = \SI{0.338}{\milli\ampere}$,
+also $R_S = (\SI{48.4}{\milli\volt}/\SI{0.338}{\milli\ampere})\cdot\ln(0{,}661/0{,}338) = \SI{96}{\ohm}$.
+Zwischen \SI{0.55}{\volt} und \SI{0.65}{\volt} ergeben sich \SIrange{93}{101}{\ohm}, im Mittel
+\SI{96}{\ohm}. Oberhalb von \SI{0.7}{\volt} sinkt das Ergebnis (\SI{85}{\ohm} bei
+\SI{0.75}{\volt}, \SI{58}{\ohm} bei \SI{0.95}{\volt}). Unterhalb von \SI{0.5}{\volt} ist
+$I_0/I_R \approx 1$; der Logarithmus ist dann fast null und das Ergebnis vom Rauschen bestimmt.
+
+\paragraph{Vergleich.}
+Im gültigen Bereich unterscheiden sich beide Verfahren nur um etwa \SI{2}{\percent}
+(\SI{98}{\ohm} und \SI{96}{\ohm}) und stimmen damit gut überein. Verfahren~1 ist besser: Es liefert über den ganzen
+Strombereich denselben Wert und benötigt keine Modellparameter, weil sich die Diodenspannung bei
+gleichem Strom exakt heraushebt. Verfahren~2 benötigt $n\,U_T$ aus der Ausgleichsgeraden und setzt
+voraus, dass die Kennlinie ohne Widerstand bei gleicher Spannung der Exponentialfunktion folgt. Bei
+höheren Spannungen weicht sie davon ab (\cref{sec:72}); deshalb wird $R_S$ dort zu klein.
+
+\begin{ergebnis}
+$R_S = \SI{98}{\ohm}$ (Verfahren~1) bzw. \SI{96}{\ohm} (Verfahren~2, \SIrange{0.55}{0.65}{\volt}).
+Verfahren~1 ist zuverlässiger, da es ohne Modellannahmen auskommt.
+\end{ergebnis}
+
+
+% =====================================================================
+\versuchsaufgabe{Auswertungsaufgabe 7.4: Kennlinien der Dioden D2 und D2'}\label{sec:74}
+\begin{durchfuehrung}
+Einstellungen und Vorgehen (Messaufgabe 6.2).
+\end{durchfuehrung}
+% 1. Unterschiede zwischen den Kennlinien von D1, D2 und D2'
+% 2. Diodentyp D2; welcher Effekt tritt auf, wie funktioniert er?
+% 3. Diodentyp D2'; warum steigt der Strom später an als bei D2? Welcher Wert der Shockley-Gleichung?
+\paragraph{Diskussion.}
+\begin{ergebnis}
+Kernaussage mit Zahlenwert.
+\end{ergebnis}
+
+% =====================================================================
+\versuchsaufgabe{Auswertungsaufgabe 7.5: Solarmodul}\label{sec:75}
+\begin{durchfuehrung}
+Einstellungen und Vorgehen (Messaufgabe 6.3), mit eingestelltem Strom und eingestellter Spannung
+der Spannungsquelle.
+\end{durchfuehrung}
+% 1. I-U-Kennlinien des Solarmoduls in einem Diagramm: (a) im Dunkeln, (b) mit künstlicher Beleuchtung
+% 2. I_PH
+% 3. maximale Leistung P_M mit I_M und U_M
+% 4. Leistung des Transformators; Wirkungsgrad von Halogenlampen; maximale Leistung auf dem Solarmodul
+%    (mit Abschätzung der Verluste durch die Geometrie des Messaufbaus)
+% 5. Wirkungsgrad des Solarmoduls im Vergleich zu kommerziellen Solarmodulen
+\paragraph{Diskussion.}
+\begin{ergebnis}
+Kernaussage mit Zahlenwert.
+\end{ergebnis}
+
+% =====================================================================
+\clearpage
+\section{Fehlerbetrachtung}
+\begin{itemize}
+  \item \textbf{Temperaturspannung:} Die Raumtemperatur ist nicht gemessen; verwendet wird
+  $U_T = \SI{25.9}{\milli\volt}$ (\SI{300}{\kelvin}). Bei \SI{20}{\celsius}
+  ($U_T = \SI{25.3}{\milli\volt}$) ergäbe sich $n = \num{1.91}$ statt \num{1.87}. $I_S$ und $R_S$
+  hängen nicht von $U_T$ ab, da in Verfahren~2 nur das Produkt $n\,U_T = 1/m$ eingeht.
+  \item \textbf{Auswertebereich der Ausgleichsgeraden:} Mit \SIrange{0.20}{0.60}{\volt} statt
+  \SIrange{0.25}{0.55}{\volt} ergibt sich $I_S = \SI{2.86}{\nano\ampere}$ statt
+  \SI{2.71}{\nano\ampere} (\SI{6}{\percent}), $n$ ändert sich um weniger als \SI{1}{\percent}.
+  $I_S$ reagiert stärker, weil es als Achsenabschnitt bis $U = 0$ extrapoliert wird.
+  \item \textbf{Rauschen bei kleinen Strömen:} Die Messwerte streuen um etwa
+  \SI{0.1}{\nano\ampere} (\cref{fig:d1-null}). Das betrifft den Sperrbereich und die Umgebung des
+  Nullpunkts, nicht die Auswertung bei Strömen von \si{\micro\ampere} bis \si{\milli\ampere}.
+  \item \textbf{Strombegrenzung der SMU:} Die Punkte bei \SI{0.99}{\volt} und \SI{1}{\volt} in
+  Messaufgabe 6.1.1 liegen an der Begrenzung von \SI{100}{\milli\ampere} und werden nicht
+  ausgewertet.
+  \item \textbf{Schrittweite:} Bei \SI{10}{\milli\volt} wird in Verfahren~1 zwischen den
+  Messpunkten interpoliert; die Streuung von \SIrange{95}{99}{\ohm} enthält diesen Einfluss.
+  % Fehlerquellen zu den Messaufgaben 6.2 und 6.3 (D2, D2', Solarmodul) hier ergänzen
+\end{itemize}
+
+\section{Zusammenfassung}
+
+\begin{thebibliography}{9}
+\bibitem{anleitung} Ruhr-Universität Bochum: \emph{Versuchsunterlagen EL-V3 \enquote{Halbleiterdioden}}. 2026.
+% Weitere Quellen der Versuchsunterlagen, nur eintragen, wenn sie im Text zitiert werden:
+% \bibitem{thuselt} F.~Thuselt: \emph{Physik der Halbleiterbauelemente}. Springer Spektrum, Berlin, Heidelberg, 2018.
+% \bibitem{stiny} L.~Stiny: Die pn-Diode (Halbleiterdiode). In: \emph{Schnelleinführung Elektronik}. Springer Fachmedien, Wiesbaden, 2021.
+% \bibitem{reisch05} M.~Reisch: \emph{Halbleiter-Bauelemente}. Springer, 2005.
+% \bibitem{goebel} H.~Göbel: \emph{Einführung in die Halbleiter-Schaltungstechnik}. Springer Vieweg, Berlin, Heidelberg, 2019.
+% \bibitem{sze} S.~Sze, Y.~Li, K.~Ng: \emph{Physics of Semiconductor Devices}. Wiley, 2021.
+% \bibitem{reisch07} M.~Reisch: \emph{Elektronische Bauelemente}. Springer, Berlin, Heidelberg, 2007.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Vorbereitungsaufgaben}
+% \pdfanhang{anhang/Vorbereitung.pdf}
+\end{document}
