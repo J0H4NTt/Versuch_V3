@@ -202,137 +202,139 @@ Verfahren~1 ist zuverlässiger, da es ohne Modellannahmen auskommt.
 % =====================================================================
 \versuchsaufgabe{Auswertungsaufgabe 7.4: Kennlinien der Dioden D2 und D2'}\label{sec:74}
 \begin{durchfuehrung}
-Messaufgabe 6.2 con la SMU Keithley 236 (corriente limitada a \SI{100}{\milli\ampere}).
-D2: $U = \SIrange{-8}{2}{\volt}$, paso \SI{50}{\milli\volt}. D2': $U = \SIrange{-1}{2}{\volt}$,
-paso \SI{20}{\milli\volt} (máximo \SI{2}{\volt}, como pide la guía).
+Messaufgabe 6.2 mit der SMU Keithley 236 (Strom auf \SI{100}{\milli\ampere} begrenzt).
+D2: $U = \SIrange{-8}{2}{\volt}$, Schrittweite \SI{50}{\milli\volt}. D2': $U = \SIrange{-1}{2}{\volt}$,
+Schrittweite \SI{20}{\milli\volt} (laut Versuchsunterlagen höchstens \SI{2}{\volt}).
 \end{durchfuehrung}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.68\linewidth]{Graph6.pdf}
-  \caption{Curvas I-U de D2 (diodo Z, $I_{\mathrm{d2,z}}$, paso \SI{50}{\milli\volt}) y D2' (LED,
-    $I_{\mathrm{d2,led}}$, paso \SI{20}{\milli\volt}). Los tramos planos en
-    $\pm\SI{100}{\milli\ampere}$ son el límite de corriente de la SMU.}
+  \caption{I-U-Kennlinien von D2 (Z-Diode, $I_{\mathrm{d2,z}}$, Schrittweite \SI{50}{\milli\volt}) und
+    D2' (LED, $I_{\mathrm{d2,led}}$, Schrittweite \SI{20}{\milli\volt}). Die waagerechten Abschnitte
+    bei $\pm\SI{100}{\milli\ampere}$ sind die Strombegrenzung der SMU.}
   \label{fig:d2}
 \end{figure}
 
 \begin{table}[htbp]
   \centering\small
-  \caption{Comparación de D1, D2 y D2' (Messaufgaben 6.1.1, 6.2.1 y 6.2.2).}
-  \label{tab:diodos}
+  \caption{Vergleich von D1, D2 und D2' (Messaufgaben 6.1.1, 6.2.1 und 6.2.2).}
+  \label{tab:dioden}
   \begin{tabular}{@{}lccc@{}}
     \toprule
-    & D1 & D2 (diodo Z) & D2' (LED)\\
+    & D1 & D2 (Z-Diode) & D2' (LED)\\
     \midrule
-    $U$ con $I = \SI{1}{\milli\ampere}$  & \SI{0.62}{\volt} & \SI{0.75}{\volt} & \SI{1.58}{\volt}\\
-    $U$ con $I = \SI{50}{\milli\ampere}$ & \SI{0.89}{\volt} & \SI{0.91}{\volt} & \SI{1.85}{\volt}\\
-    Sentido inverso & $|I| \le \SI{3}{\nano\ampere}$ hasta \SI{-1}{\volt}
-      & ruptura en \SI{-7.4}{\volt} & $|I| \approx \SI{6}{\nano\ampere}$ hasta \SI{-1}{\volt}\\
+    $U$ bei $I = \SI{1}{\milli\ampere}$  & \SI{0.62}{\volt} & \SI{0.75}{\volt} & \SI{1.58}{\volt}\\
+    $U$ bei $I = \SI{50}{\milli\ampere}$ & \SI{0.89}{\volt} & \SI{0.91}{\volt} & \SI{1.85}{\volt}\\
+    Sperrrichtung & $|I| \le \SI{3}{\nano\ampere}$ bis \SI{-1}{\volt}
+      & Durchbruch bei \SI{-7.4}{\volt} & $|I| \approx \SI{6}{\nano\ampere}$ bis \SI{-1}{\volt}\\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\paragraph{1. Diferencias entre D1, D2 y D2'.}
-En directa, D1 y D2 conducen desde \SIrange{0.6}{0.75}{\volt}, como diodos de Si normales. D2'
-necesita unos \SIrange{0.8}{1}{\volt} más (\cref{tab:diodos}). En inversa, D1 y D2' bloquean hasta
-\SI{-1}{\volt}. D2 en cambio rompe en $U_Z \approx \SI{-7.4}{\volt}$: entre \SI{-7.41}{\volt} y
-\SI{-7.80}{\volt} la corriente pasa de \SI{-1}{\milli\ampere} a \SI{-96}{\milli\ampere}
-(\cref{fig:d2}).
+\paragraph{1. Unterschiede zwischen D1, D2 und D2'.}
+In Durchlassrichtung leiten D1 und D2 ab \SIrange{0.6}{0.75}{\volt}, wie normale Si-Dioden. D2'
+braucht etwa \SIrange{0.8}{1}{\volt} mehr (\cref{tab:dioden}). In Sperrrichtung sperren D1 und D2'
+bis \SI{-1}{\volt}. D2 bricht dagegen bei $U_Z \approx \SI{-7.4}{\volt}$ durch: Zwischen
+\SI{-7.41}{\volt} und \SI{-7.80}{\volt} steigt der Strom von \SI{-1}{\milli\ampere} auf
+\SI{-96}{\milli\ampere} (\cref{fig:d2}).
 
-\paragraph{2. Tipo de diodo D2 y efecto.}
-D2 es un diodo Z (Zener). Como $|U_Z| \approx \SI{7.4}{\volt}$ es mayor que \SI{6}{\volt}, domina el
-efecto avalancha \cite{anleitung}. En inversa el campo eléctrico en la zona de carga espacial es muy
-grande. Los electrones se aceleran y, al chocar con átomos de la red, arrancan más electrones
-(ionización por impacto). Estos hacen lo mismo, y así la corriente sube de golpe mientras la tensión
-casi no cambia. Por debajo de \SI{6}{\volt} dominaría el efecto Zener (efecto túnel).
+\paragraph{2. Diodentyp D2 und Effekt.}
+D2 ist eine Z-Diode (Zenerdiode). Da $|U_Z| \approx \SI{7.4}{\volt}$ größer als \SI{6}{\volt} ist,
+überwiegt der Lawineneffekt \cite{anleitung}. In Sperrrichtung ist das elektrische Feld in der
+Raumladungszone sehr groß. Die Elektronen werden stark beschleunigt und schlagen beim Stoß mit
+Gitteratomen weitere Elektronen heraus (Stoßionisation). Diese machen dasselbe, sodass der Strom
+plötzlich ansteigt, während sich die Spannung kaum ändert. Unter etwa \SI{6}{\volt} würde der
+Zenereffekt (Tunneleffekt) überwiegen.
 
-\paragraph{3. Tipo de diodo D2' y por qué conduce más tarde.}
-D2' es un LED. Su semiconductor (p.\,ej.\ GaAsP) tiene una banda prohibida $E_g$ mayor que el Si
-(\SI{1.12}{\electronvolt}). Por eso hay muchos menos portadores intrínsecos $n_i$, y como
-$I_S \propto n_i^2$ (ec.~2.10 de la guía \cite{anleitung}), $I_S$ es mucho menor. Con Shockley,
-$U \approx n\,U_T \ln(I/I_S)$: si $I_S$ es más pequeño, hace falta más tensión para la misma
-corriente. El valor que cambia es entonces $I_S$. Con un $n$ parecido al de D1
-($n\,U_T = \SI{48.4}{\milli\volt}$, \cref{sec:72}), los \SI{0.96}{\volt} de diferencia a
-\SI{1}{\milli\ampere} dan un $I_S$ unas $\num{4e8}$ veces menor.
+\paragraph{3. Diodentyp D2' und späterer Stromanstieg.}
+D2' ist eine LED. Ihr Halbleiter (z.\,B.\ GaAsP) hat eine größere Bandlücke $E_g$ als Si
+(\SI{1.12}{\electronvolt}). Dadurch gibt es viel weniger intrinsische Ladungsträger $n_i$, und da
+$I_S \propto n_i^2$ ist (Gl.~2.10 der Versuchsunterlagen \cite{anleitung}), ist $I_S$ viel kleiner.
+Nach Shockley gilt $U \approx n\,U_T \ln(I/I_S)$: Bei kleinerem $I_S$ braucht man für denselben Strom
+mehr Spannung. Der entscheidende Wert ist also $I_S$. Bei einem ähnlichen $n$ wie bei D1
+($n\,U_T = \SI{48.4}{\milli\volt}$, \cref{sec:72}) entsprechen die \SI{0.96}{\volt} Unterschied bei
+\SI{1}{\milli\ampere} einem etwa $\num{4e8}$-mal kleineren $I_S$.
 
 \begin{ergebnis}
-D2 es un diodo Z con $U_Z \approx \SI{-7.4}{\volt}$ (efecto avalancha). D2' es un LED: conduce recién
-desde \SI{1.6}{\volt} aprox., porque su $E_g$ mayor le da un $I_S$ mucho menor.
+D2 ist eine Z-Diode mit $U_Z \approx \SI{-7.4}{\volt}$ (Lawineneffekt). D2' ist eine LED: Sie leitet
+erst ab etwa \SI{1.6}{\volt}, weil ihre größere Bandlücke zu einem viel kleineren $I_S$ führt.
 \end{ergebnis}
 
 % =====================================================================
 \versuchsaufgabe{Auswertungsaufgabe 7.5: Solarmodul}\label{sec:75}
 \begin{durchfuehrung}
-Messaufgabe 6.3 con la SMU, $U = \SIrange{-1}{1}{\volt}$, paso \SI{10}{\milli\volt}: (a) módulo en
-oscuridad y (b) módulo iluminado con la lámpara halógena a unos \SI{10}{\centi\metre}. Fuente de la
-lámpara (DF1730LCD): $U_L = \SI{12}{\volt}$, $I_L = \SI{1.68}{\ampere}$.
+Messaufgabe 6.3 mit der SMU, $U = \SIrange{-1}{1}{\volt}$, Schrittweite \SI{10}{\milli\volt}:
+(a) Modul im Dunkeln und (b) Modul mit der Halogenlampe aus etwa \SI{10}{\centi\metre} Abstand
+beleuchtet. Spannungsquelle der Lampe (DF1730LCD): $U_L = \SI{12}{\volt}$, $I_L = \SI{1.68}{\ampere}$.
 \end{durchfuehrung}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.68\linewidth]{Graph7.pdf}
-  \caption{Curvas I-U del módulo solar en oscuridad ($I_{\mathrm{p,dunkel}}$) y con lámpara
-    ($I_{\mathrm{p,Lampe}}$), paso \SI{10}{\milli\volt}.}
+  \caption{I-U-Kennlinien des Solarmoduls im Dunkeln ($I_{\mathrm{p,dunkel}}$) und mit Lampe
+    ($I_{\mathrm{p,Lampe}}$), Schrittweite \SI{10}{\milli\volt}.}
   \label{fig:solar}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.68\linewidth]{Graph8.pdf}
-  \caption{Potencia $P = U\,I$ del módulo con lámpara. $P < 0$: el módulo entrega potencia. Punto
-    azul: potencia máxima $P_M$.}
-  \label{fig:potencia}
+  \caption{Leistung $P = U\,I$ des beleuchteten Moduls. $P < 0$: Das Modul gibt Leistung ab. Blauer
+    Punkt: maximale Leistung $P_M$.}
+  \label{fig:leistung}
 \end{figure}
 
-\paragraph{1. Curvas.}
-En oscuridad el módulo se comporta como un diodo y conduce desde \SI{0.45}{\volt} aprox.
-(\cref{fig:solar}). Con luz la curva baja unos \SI{29}{\milli\ampere}. Entre $U = 0$ y
-$U_{\mathrm{OC}} = \SI{0.594}{\volt}$ queda en el cuarto cuadrante ($U > 0$, $I < 0$): ahí el
-módulo entrega potencia. Desde \SI{0.73}{\volt} la curva con luz queda sobre la oscura,
-probablemente porque la lámpara calienta el módulo.
+\paragraph{1. Kennlinien.}
+Im Dunkeln verhält sich das Modul wie eine Diode und leitet ab etwa \SI{0.45}{\volt}
+(\cref{fig:solar}). Mit Licht verschiebt sich die Kennlinie um etwa \SI{29}{\milli\ampere} nach
+unten. Zwischen $U = 0$ und $U_{\mathrm{OC}} = \SI{0.594}{\volt}$ liegt sie im vierten Quadranten
+($U > 0$, $I < 0$): Dort gibt das Modul Leistung ab. Ab \SI{0.73}{\volt} liegt die beleuchtete
+Kennlinie über der dunklen, vermutlich weil die Lampe das Modul erwärmt.
 
-\paragraph{2. Fotocorriente $I_{\mathrm{PH}}$.}
-Con luz la corriente casi no cambia entre \SI{-1}{\volt} y \SI{0.2}{\volt} (de
-\SI{-29.0}{\milli\ampere} a \SI{-29.1}{\milli\ampere}). Por eso
-$I_{\mathrm{PH}} \approx I_{\mathrm{SC}} = |I(U = 0)| = \SI{29.1}{\milli\ampere}$. En la gráfica sale
-negativa por la convención de signos de la SMU.
+\paragraph{2. Fotostrom $I_{\mathrm{PH}}$.}
+Mit Licht ändert sich der Strom zwischen \SI{-1}{\volt} und \SI{0.2}{\volt} kaum (von
+\SI{-29.0}{\milli\ampere} bis \SI{-29.1}{\milli\ampere}). Daher gilt
+$I_{\mathrm{PH}} \approx I_{\mathrm{SC}} = |I(U = 0)| = \SI{29.1}{\milli\ampere}$. Im Diagramm ist
+der Strom wegen der Vorzeichenkonvention der SMU negativ.
 
-\paragraph{3. Potencia máxima.}
-Con $P = U\,I$ (\cref{fig:potencia}) el máximo está en
+\paragraph{3. Maximale Leistung.}
+Mit $P = U\,I$ (\cref{fig:leistung}) liegt das Maximum bei
 \begin{equation}
   P_M = U_M\,I_M = \SI{0.40}{\volt}\cdot\SI{25.87}{\milli\ampere} = \SI{10.35}{\milli\watt}.
 \end{equation}
 
-\paragraph{4. Potencia de la lámpara.}
-La fuente entrega $P_L = U_L\,I_L = \SI{12}{\volt}\cdot\SI{1.68}{\ampere} = \SI{20.2}{\watt}$. Una
-lámpara halógena pasa solo un \SI{10}{\percent} aprox.\ de la potencia eléctrica a luz; el resto sale
-como calor e infrarrojo (para luz visible la literatura da incluso menos del \SI{5}{\percent}
-\cite{wiki-gluehlampe}). Al módulo pueden llegar entonces como máximo
-$\num{0.1}\cdot\SI{20.2}{\watt} \approx \SI{2}{\watt}$ de luz. En la práctica llega mucho menos, porque
-la lámpara ilumina en todas las direcciones: aunque estaba a solo $d = \SI{10}{\centi\metre}$, la luz
-se reparte sobre una semiesfera de $2\pi d^2 \approx \SI{630}{\centi\metre\squared}$ y el módulo
-cubre solo una parte.
+\paragraph{4. Leistung der Lampe.}
+Die Spannungsquelle liefert $P_L = U_L\,I_L = \SI{12}{\volt}\cdot\SI{1.68}{\ampere} = \SI{20.2}{\watt}$.
+Eine Halogenlampe wandelt nur etwa \SI{10}{\percent} der elektrischen Leistung in Licht um; der Rest
+geht als Wärme und Infrarotstrahlung verloren (für sichtbares Licht nennt die Literatur sogar weniger
+als \SI{5}{\percent} \cite{wiki-gluehlampe}). Auf das Modul können also höchstens
+$\num{0.1}\cdot\SI{20.2}{\watt} \approx \SI{2}{\watt}$ Licht treffen. In Wirklichkeit ist es viel
+weniger, weil die Lampe in alle Richtungen strahlt: Obwohl sie nur $d = \SI{10}{\centi\metre}$
+entfernt war, verteilt sich das Licht auf eine Halbkugel mit
+$2\pi d^2 \approx \SI{630}{\centi\metre\squared}$, und das Modul deckt nur einen Teil davon ab.
 
-\paragraph{5. Rendimiento.}
-El módulo devuelve $P_M/P_L = \SI{10.35}{\milli\watt}/\SI{20.2}{\watt} \approx \SI{0.05}{\percent}$
-de la potencia de la lámpara. El profesor estimó un \SI{1}{\percent} aprox.: la lámpara pasa un
-\SI{10}{\percent} de electricidad a luz y el módulo otro \SI{10}{\percent} de luz a electricidad
-($\num{0.1}\cdot\num{0.1} = \SI{1}{\percent}$). Nuestro valor es unas 20 veces menor por la
-geometría: con un módulo del \SI{10}{\percent}, le llegarían solo
-$P_M/\num{0.1} \approx \SI{0.1}{\watt}$, o sea un \SI{5}{\percent} de los \SI{2}{\watt} de luz.
+\paragraph{5. Wirkungsgrad.}
+Das Modul gibt $P_M/P_L = \SI{10.35}{\milli\watt}/\SI{20.2}{\watt} \approx \SI{0.05}{\percent}$ der
+Lampenleistung wieder ab. Der Betreuer hat etwa \SI{1}{\percent} abgeschätzt: Die Lampe wandelt etwa
+\SI{10}{\percent} der elektrischen Energie in Licht um und das Modul nochmals etwa \SI{10}{\percent}
+des Lichts in elektrische Energie ($\num{0.1}\cdot\num{0.1} = \SI{1}{\percent}$). Unser Wert ist
+etwa 20-mal kleiner. Das liegt an der Geometrie: Bei einem Modulwirkungsgrad von \SI{10}{\percent}
+kommen nur $P_M/\num{0.1} \approx \SI{0.1}{\watt}$ am Modul an, das sind etwa \SI{5}{\percent} der
+\SI{2}{\watt} Licht.
 
-Ese \SI{10}{\percent} del módulo está muy por debajo de un módulo comercial de Si, que llega al
-\SI{23}{\percent} aprox.\ \cite{ise-pv}. Razones: la luz de la lámpara es sobre todo infrarroja y el
-Si solo aprovecha $\lambda < \SI{1.1}{\micro\metre}$. Además la resistencia serie es alta (la
-pendiente de la curva oscura por encima de \SI{0.8}{\volt} da unos \SI{6}{\ohm}), por eso el factor
-de llenado $\mathit{FF} = P_M/(I_{\mathrm{SC}}\,U_{\mathrm{OC}})$ es solo \num{0.60} (módulos
-comerciales: \num{0.8} aprox.).
+Diese \SI{10}{\percent} liegen deutlich unter dem Wirkungsgrad kommerzieller Si-Module von etwa
+\SI{23}{\percent} \cite{ise-pv}. Gründe: Das Licht der Lampe ist größtenteils Infrarot, und Si nutzt
+nur $\lambda < \SI{1.1}{\micro\metre}$. Außerdem ist der Serienwiderstand groß (die Steigung der
+dunklen Kennlinie oberhalb von \SI{0.8}{\volt} ergibt etwa \SI{6}{\ohm}), deshalb beträgt der
+Füllfaktor $\mathit{FF} = P_M/(I_{\mathrm{SC}}\,U_{\mathrm{OC}})$ nur \num{0.60} (kommerzielle
+Module: etwa \num{0.8}).
 
 \begin{ergebnis}
-$I_{\mathrm{PH}} \approx \SI{29.1}{\milli\ampere}$, $U_{\mathrm{OC}} = \SI{0.594}{\volt}$ y
-$P_M = \SI{10.35}{\milli\watt}$ en $U_M = \SI{0.40}{\volt}$. La lámpara consume \SI{20.2}{\watt} y el
-módulo devuelve solo el \SI{0.05}{\percent}; sin pérdidas por geometría sería el \SI{1}{\percent}
-aprox.\ (\SI{10}{\percent} lámpara $\times$ \SI{10}{\percent} módulo).
+$I_{\mathrm{PH}} \approx \SI{29.1}{\milli\ampere}$, $U_{\mathrm{OC}} = \SI{0.594}{\volt}$ und
+$P_M = \SI{10.35}{\milli\watt}$ bei $U_M = \SI{0.40}{\volt}$. Die Lampe nimmt \SI{20.2}{\watt} auf,
+das Modul gibt davon nur \SI{0.05}{\percent} ab; ohne geometrische Verluste wären es etwa
+\SI{1}{\percent} (\SI{10}{\percent} Lampe $\times$ \SI{10}{\percent} Modul).
 \end{ergebnis}
 
 % =====================================================================
@@ -359,6 +361,11 @@ aprox.\ (\SI{10}{\percent} lámpara $\times$ \SI{10}{\percent} módulo).
 \end{itemize}
 
 \section{Zusammenfassung}
+In diesem Versuch haben wir die Funktionsweise verschiedener Dioden kennengelernt: Gleichrichterdiode,
+Z-Diode, LED und Solarmodul. Wir haben gesehen, wie sich Strom und Spannung in Durchlass- und
+Sperrrichtung verhalten, z.\,B.\ der Durchbruch der Z-Diode bei etwa \SI{-7.4}{\volt}, die höhere
+Durchlassspannung der LED und der Fotostrom des Solarmoduls. Dieses Wissen ist für viele Anwendungen
+nützlich, z.\,B.\ für Gleichrichter, Spannungsstabilisierung, Beleuchtung und Solarzellen.
 
 \begin{thebibliography}{9}
 \bibitem{anleitung} Ruhr-Universität Bochum: \emph{Versuchsunterlagen EL-V3 \enquote{Halbleiterdioden}}. 2026.
